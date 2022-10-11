@@ -1,4 +1,4 @@
-The following commands will import the results from the bioinformatic computes performed in [previows step](https://github.com/Trinotate/Trinotate.github.io/wiki/Software-installation-and-data-required) into a Trinotate SQLite database. All operations are performed using the included  _Trinotate_  utility. Usage is like so:
+The following commands will import the results from the bioinformatic computes performed in [previows step](https://github.com/Trinotate/Trinotate/wiki/Software-installation-and-data-required) into a Trinotate SQLite database. All operations are performed using the included  _Trinotate_  utility. Usage is like so:
 
 ```
 me@master ~ $ $TRINOTATE_HOME/Trinotate
@@ -193,4 +193,4 @@ myces
 >Note
 The Trinity-assembled 18S/28S S. pombe rRNA region includes a TransDecoer predicted ORF with a blast match to an S. cerevisiae protein "Antisense to ribosomal RNA transcript protein 2 (ART2).
 
-Backticks ![](http://trinotate.github.io/images/Backtick.png) and carets (^) are used as delimiters for data packed within an individual field, such as separating E-values, percent identity, and taxonomic info for best matches. When there are multiple assignments in a given field, the assignments are separated by (\`) and the fields within an assignment are separated by (\^). In a future release (post Feb-2013), the backticks and carets will be used more uniformly than above, such as carets as BLAST field separators, and including more than the top hit.
+Backticks ![](http://trinotate/images/Backtick.png) and carets (^) are used as delimiters for data packed within an individual field, such as separating E-values, percent identity, and taxonomic info for best matches. When there are multiple assignments in a given field, the assignments are separated by (\`) and the fields within an assignment are separated by (\^). In a future release (post Feb-2013), the backticks and carets will be used more uniformly than above, such as carets as BLAST field separators, and including more than the top hit.

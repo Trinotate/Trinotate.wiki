@@ -79,13 +79,13 @@ There are two places where you'll find `--cpu 1 --compat`.  Remove the `--cpu 1`
 
 ##### If it runs without error AND generates new `ecoli.xml`, `ecoli.gff`, and `ecoli.hmmreport` files (check the datestamps on the files via `ls -ltr`), then congratulate yourself for successfully installing **rnammer**. You will see something like bellow:
 >NOTE: In this example sometimes you may see the error bellow. 
-If you get this error, please take a look [here](https://github.com/Trinotate/Trinotate.github.io/wiki/Frequent-asked-questions-(FAQ)-and-known-bugs)
+If you get this error, please take a look [here](https://github.com/Trinotate/Trinotate/wiki/Frequent-asked-questions-(FAQ)-and-known-bugs)
 
     Can't locate XML/Simple.pm in @INC (you may need to install the XML::Simple module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.22.1 /usr/local/share/perl/5.22.1 /usr/lib/x86_64-linux-gnu/perl5/5.22 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl/5.22 /usr/share/perl/5.22 /usr/local/lib/site_perl /usr/lib/x86_64-linux-gnu/perl-base .) ...
 
 
 
-![](https://trinotate.github.io/images/terminal-RNAMMER-test.png)
+![](https://trinotate/images/terminal-RNAMMER-test.png)
 
 ## 2. Sequence Databases Required
 Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are generated as described below to be specifically used with Trinotate. You can obtain the protein database files by running this Trinotate build process.  This step will download several data resources including the latest version of swissprot, pfam, and other companion resources, create and populate a Trinotate boilerplate sqlite database (**Trinotate.sqlite**), and yield ***uniprot_sprot.pep*** file to be used with BLAST, and the **_Pfam-A.hmm.gz_** file to be used for Pfam searches. Run the build process like so:
@@ -116,7 +116,7 @@ Uncompress and prepare the Pfam database for use with 'hmmscan' like so:
   -  **Trinity.fasta.transdecoder.pep** - Most likely Longest-ORF peptide candidates generated from the Trinity Assembly. Instructions for generation of this file can be found here: [http://transdecoder.github.io/](http://transdecoder.github.io/)
 
 * ### Capturing BLAST Homologies
-![](https://trinotate.github.io/images/BLAST.png)
+![](https://trinotate/images/BLAST.png)
 
 BLAST information 
 Instructions for installation of command line stand alone blast can be found here:
@@ -138,10 +138,10 @@ In addition to searching uniprot_sprot.pep, you can search any other protein dat
 > - If you have access to a compute farm running LSF, SGE, PBS, or SLURM, consider using [HPC GridRunner](http://HpcGridRunner.github.io) to maximally parallelize your blast searches. 
 >- **num_threads** should be equal to the amount of cores available
 > - To see the number of cores of you machine, open up a **Terminal window** and hit `nproc` command (e.g bellow)
-![](https://trinotate.github.io/images/nproc-terminal-window.png)
+![](https://trinotate/images/nproc-terminal-window.png)
 
 * ### Running HMMER to identify protein domains
-![](http://trinotate.github.io/images/HMMER.PNG)
+![](http://trinotate/images/HMMER.PNG)
 
 ### hmmscan (HMMER) command:
 | Command | Description |
@@ -152,7 +152,7 @@ In addition to searching uniprot_sprot.pep, you can search any other protein dat
 > - To see the number of cores of you machine, open up a **Terminal window** and hit `nproc` command
 
 * ### Running signalP to predict signal peptides
-![](http://trinotate.github.io/images/signalP.PNG)
+![](http://trinotate/images/signalP.PNG)
 
 ### signalP command:
 | Command | Description |
@@ -160,14 +160,14 @@ In addition to searching uniprot_sprot.pep, you can search any other protein dat
 | `signalp -f short -n signalp.out transdecoder.pep` | Run signalP |
 
 * ### Running tmHMM to predict transmembrane regions
-![](http://trinotate.github.io/images/tmhmm.PNG)
+![](http://trinotate/images/tmhmm.PNG)
 ### tmhmm command:
 | Command | Description |
 | --- | --- |
 | `tmhmm --short < transdecoder.pep > tmhmm.out` | Run tmhmm |
 
 * ### Running RNAMMER to identify rRNA transcripts
-![RNAMMER image](http://trinotate.github.io/images/rnammer.png)
+![RNAMMER image](http://trinotate/images/rnammer.png)
 
 RNAMMER was originally developed to identify rRNA genes in genomic sequences. To have it identify rRNA sequences among our large sets of transcriptome sequences, we first concatenate all the transcripts together into a single super-scaffold, run RNAMMER to identify rRNA homologies, and then transform the rRNA feature coordinates in the super-scaffold back to the transcriptome reference coordinates. The following script will perform all of these operations:
 
@@ -198,4 +198,4 @@ $TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl --transcriptome Tri
 
 Once complete, it will have generated a file:  **Trinity.fasta.rnammer.gff**, which can be loaded into Trinotate as described in sections below.
 
-## 4. Now you can proceed to next phase [Loading Results into a Trinotate SQLite Database](https://github.com/Trinotate/Trinotate.github.io/wiki/Loading-generated-results-into-a-Trinotate-SQLite-Database-and-Looking-the-Output-Annotation-Report)
+## 4. Now you can proceed to next phase [Loading Results into a Trinotate SQLite Database](https://github.com/Trinotate/Trinotate/wiki/Loading-generated-results-into-a-Trinotate-SQLite-Database-and-Looking-the-Output-Annotation-Report)
