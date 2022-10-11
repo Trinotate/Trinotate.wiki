@@ -1,5 +1,5 @@
 # Trinotate: Transcriptome Functional Annotation and Analysis
-![logo](images/TrinotateLogo.png)
+<img src="images/TrinotateLogo.png" />
 
 ## Background
 
@@ -7,7 +7,7 @@ Trinotate is a comprehensive annotation suite designed for automatic functional 
 
 Trinotate includes [TrinotateWeb](TrinotateWeb), which provides a locally-driven web-based graphical interface for navigating transcriptome annotations and analyzing transcript expression and differential expression using the Trinity/RSEM/Bioconductor analysis framework.
 
-![](images/trinityWebLogo.png)
+<img src="images/trinityWebLogo.png" />
 
 Visit the outline on the upper right side of this page for documentation on installing and running Trinotate.   
 
