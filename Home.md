@@ -18,6 +18,8 @@ Visit the outline on the upper right side of this page for documentation on inst
 <img src="http://img.youtube.com/vi/gsKmSjoWjH4/0.jpg" 
 alt="Functional Annot on Youtube" height="500" border="10" /></a>
 
+Click on the video above to watch on YouTube.
+
 ## References
 
 A proper 'Trinotate and TrinotateWeb' paper might eventually be written...  In the meantime, the best reference for Trinotate is this, where we describe the basics and application of the Trinotate annotation to the Axolotl transcriptome:
