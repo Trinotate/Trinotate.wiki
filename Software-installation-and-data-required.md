@@ -53,7 +53,7 @@ Installing RNAMMER requires a little bit of hacking, unfortunately, and if you f
     mv /path/to/rnammer-1.2.src.tar.Z .
     tar zxvf rnammer-1.2.src.tar.Z
 
-a. RNAMMER requires the older version of hmmsearch (v2). You can obtain the hmmsearch_v2 at [here](http://eddylab.org/software/hmmer/2.3/hmmer-2.3.tar.gz). After building the software, rename this version of hmmsearch as hmmsearch2.
+a. RNAMMER requires the older version of hmmsearch (v2). You can obtain the hmmsearch_v2 at [http://eddylab.org/software/hmmer/2.3/hmmer-2.3.tar.gz](http://eddylab.org/software/hmmer/2.3/hmmer-2.3.tar.gz). After building the software, rename this version of hmmsearch as hmmsearch2.
 
 b. Edit the _**rnammer**_ script like so;  In the _**rnammer**_ software configuration, edit the rnammer script to point
 
