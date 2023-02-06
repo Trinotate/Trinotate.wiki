@@ -178,7 +178,7 @@ In addition to searching uniprot_sprot.pep, you can search any other protein dat
 ### tmhmm command:
 | Command | Description |
 | --- | --- |
-| `tmhmm --short < transdecoder.pep > tmhmm.out` | Run tmhmm |
+| `tmhmm --short transdecoder.pep > tmhmm.out` | Run tmhmm |
 
 * ### Running RNAMMER to identify rRNA transcripts
 ![RNAMMER image](http://trinotate/images/rnammer.png)
