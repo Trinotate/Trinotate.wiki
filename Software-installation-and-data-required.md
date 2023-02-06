@@ -37,9 +37,23 @@ Also update the path to where you have the signalP software installed eg.(in the
 * ### tmhmm v2 (free academic download)
 http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?tmhmm
 
-You might need to edit the header lines of the scripts `tmhmm` and `tmhmmformat.pl` to read:
+```
+Edit the header lines of the scripts `tmhmm` and `tmhmmformat.pl` to read exactly as:
 
     #!/usr/bin/env perl
+
+Then, edit line 33 of tmhmm:
+   #$opt_basedir = "/usr/cbs/packages/tmhmm/2.0c/tmhmm-2.0c/";
+as:
+   $opt_basedir = "/path/to/your/directory/containing/basedir/tmhmm-2.0c/"
+
+removing the comment '#' and setting the path to the directory where you installed the software.
+
+```
+
+
+>After the above modifications, it should work.  If it runs and finishes quickly without providing any results, try executing 'tmhmm' and 'tmmhmmformat.pl' directly with no command line arguments to see if they indicate any syntax errors. 
+
 
 * ### RNAMMER (free academic download)
 [http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)
