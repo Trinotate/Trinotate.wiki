@@ -33,4 +33,6 @@ Be sure to cite the relevant literature below if leveraged as part of your annot
     
 -   [eggNOG]eggNOG v3.0: orthologous groups covering 1133 organisms at 41 different taxonomic ranges. Powell S, Szklarczyk D, Trachana K, Roth A, Kuhn M, Muller J, Arnold R, Rattei T, Letunic I, Doerks T, Jensen LJ, von Mering C, Bork P. Nucleic Acids Res. 2012 Jan;40(Database issue):D284-9. Epub 2011 Nov 16.
     
--   [RNAMMER] RNammer: consistent annotation of rRNA genes in genomic sequences Lagesen K, Hallin PF, Rodland E, Staerfeldt HH, Rognes T Ussery DW Nucleic Acids Res. 2007 Apr 22.
+-  [Infernal]Infernal 1.1: 100-fold Faster RNA Homology Searches](https://doi.org/10.1093/bioinformatics/btt509). E. P. Nawrocki, S. R. Eddy. Bioinformatics, 29:2933-2935, 2013.
+
+-  [eggNOG-mapper]eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale. Carlos P. Cantalapiedra, Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, and Jaime Huerta-Cepas. 2021 Molecular Biology and Evolution, msab293, https://doi.org/10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)
