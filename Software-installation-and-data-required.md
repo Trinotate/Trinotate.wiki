@@ -134,4 +134,6 @@ where, under --run, the list of analyses to perform are indicated within a quote
 
 > parameter -E or --evalue can be used to set the E-value threshold for blast searches (default: 1e-5)
 
+## 5. Generating the Trinotate Report
+
  
