@@ -136,7 +136,7 @@ where, under --run, the list of analyses to perform are indicated within a quote
 
 When the Trinotate --run is used to perform analyses, the results are automatically loaded into the Trinotate sqlite database.
 
->If you need to run TmHMM or signalP separately (due to licensing issues), you can load the results in separately via the Trinotate interface.
+>If you need to run TmHMM or signalP separately (due to licensing issues), [instructions are provided separately here](Running_Loading_Separately).
 
 ## 5. Generating the Trinotate Report
 
