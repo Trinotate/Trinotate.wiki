@@ -132,5 +132,6 @@ where, under --run, the list of analyses to perform are indicated within a quote
 
 >setting '--run ALL' is shorthand and equivalent to the above --run list.
 
+> parameter -E or --evalue can be used to set the E-value threshold for blast searches (default: 1e-5)
 
  
