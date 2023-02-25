@@ -1,7 +1,4 @@
-### Contact Us
-User support for Trinotate is provided at the Trinotate Google Group:  [https://groups.google.com/forum/?hl=en#!forum/trinotate-users](https://groups.google.com/forum/?hl=en#!forum/trinotate-users)
-
-### Literature references for software used for functional annotation
+# Literature references for software used for functional annotation
 
 -   [Trinity]	Full-length transcriptome assembly from RNA-Seq data without a reference genome. Grabherr MG, Haas BJ, Yassour M, Levin JZ, Thompson DA, Amit I, Adiconis X, Fan L, Raychowdhury R, Zeng Q, Chen Z, Mauceli E, Hacohen N, Gnirke A, Rhind N, di Palma F, Birren BW, Nusbaum C, Lindblad-Toh K, Friedman N, Regev A. Nature Biotechnology 29, 644�652 (2011)
     
