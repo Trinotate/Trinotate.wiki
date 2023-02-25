@@ -17,7 +17,7 @@ The current capabilities of TrinotateWeb are showcased below (note, the interfac
 
 ## Populating Trinotate.sqlite with Expression Data 
 
-TrinotateWeb currently revolves around using the differential expression analysis pipeline supported by the Trinity suite, as described [here](http://trinityrnaseq.sourceforge.net/#Downstream_analyses), specifically first generating abundance estimates using the [RSEM pipeline](http://trinityrnaseq.sourceforge.net/analysis/abundance_estimation.html) and then performing the [DE analysis using Bioconductor](http://trinityrnaseq.sourceforge.net/analysis/diff_expression_analysis.html).
+TrinotateWeb currently revolves around using the differential expression analysis pipeline supported by the Trinity suite, as described [here](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Post-Transcriptome-Assembly-Downstream-Analyses), specifically first generating abundance estimates using the [quantification pipeline](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Transcript-Quantification) and then performing the [DE analysis using Bioconductor](https://github.com/trinityrnaseq/trinityrnaseq/wiki/Trinity-Differential-Expression).
 
 After having run the above abundance estimation and DE analysis steps, you can begin loading the expression data like so:
 
@@ -26,7 +26,7 @@ After having run the above abundance estimation and DE analysis steps, you can b
             --sqlite Trinotate.sqlite \
             --samples_file samples_n_reads_described.txt \
             --count_matrix Trinity_trans.counts.matrix \
-            --fpkm_matrix Trinity_trans.counts.matrix.TMM_normalized.FPKM \
+            --expr_matrix Trinity_trans.counts.matrix.TMM_normalized.FPKM \
             --DE_dir edgeR_trans/ \
             --transcript_mode
 
