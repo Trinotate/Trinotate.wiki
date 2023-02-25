@@ -11,9 +11,9 @@ Regeneration Factors. Cell Rep. 2017 Jan 17;18(3):762-776. doi:
 10.1016/j.celrep.2016.12.063. [PubMed PMID: 28099853; PubMed Central PMCID:
 PMC5419050.](https://www.cell.com/cell-reports/fulltext/S2211-1247(16)31770-3)
 
+Be sure to cite the relevant literature below if leveraged as part of your annotation.
 
-
-## Literature references for software used for functional annotation
+## Literature references for software used by Trinotate for functional annotation
 
 -   [Trinity]	Full-length transcriptome assembly from RNA-Seq data without a reference genome. Grabherr MG, Haas BJ, Yassour M, Levin JZ, Thompson DA, Amit I, Adiconis X, Fan L, Raychowdhury R, Zeng Q, Chen Z, Mauceli E, Hacohen N, Gnirke A, Rhind N, di Palma F, Birren BW, Nusbaum C, Lindblad-Toh K, Friedman N, Regev A. Nature Biotechnology 29, 644�652 (2011)
     
