@@ -35,4 +35,4 @@ Be sure to cite the relevant literature below if leveraged as part of your annot
     
 -  [Infernal]Infernal 1.1: 100-fold Faster RNA Homology Searches](https://doi.org/10.1093/bioinformatics/btt509). E. P. Nawrocki, S. R. Eddy. Bioinformatics, 29:2933-2935, 2013.
 
--  [eggNOG-mapper]eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale. Carlos P. Cantalapiedra, Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, and Jaime Huerta-Cepas. 2021 Molecular Biology and Evolution, msab293, https://doi.org/10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)
+-  [eggNOG-mapper]eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale. Carlos P. Cantalapiedra, Ana Hernandez-Plaza, Ivica Letunic, Peer Bork, and Jaime Huerta-Cepas. 2021 Molecular Biology and Evolution, msab293, https://doi.org/10.1093/molbev/msab293
