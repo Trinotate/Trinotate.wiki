@@ -6,21 +6,31 @@ If you have [Docker](https://www.docker.com/) installed, you can pull [our image
 
 Pull the latest Docker image for Trinity like so:
 
+```
     % docker pull trinityrnaseq/trinotate
+```
 
 Run Trinotate interactively like so:
 
-    % docker run --rm -it -v `pwd`:/data -v /tmp:/tmp -e TRINOTATE_HOME=/usr/local/src/Trinotate trinityrnaseq/trinotate bash
+```
+    % docker run --rm -it \
+                 -v `pwd`:/data \
+                 -v /tmp:/tmp \
+                 -e TRINOTATE_HOME=/usr/local/src/Trinotate \
+                 trinityrnaseq/trinotate bash
+```
 
 Then cd to /data to access the contents of your earlier working directory.
 
 The $TRINOTATE_HOME environmental variable indicates the path to where Trinotate is installed.
 
-run $TRINOTATE_HOME/Trinotate
+```
+     % $TRINOTATE_HOME/Trinotate
+```
 
 to access the usage menu.
 
-
+>Because tmhmm and signalp cannot be distributed within the image, these must be [installed separately](https://github.com/Trinotate/Trinotate/wiki/Running_Loading_Separately).  You can use Trinotate in the singularity image to load the results.
 
 
 
