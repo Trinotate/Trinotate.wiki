@@ -20,3 +20,5 @@ Access the Trinotate usage info like so:
 
 ```
 
+
+>Because tmhmm and signalp cannot be distributed within the image, these must be [installed separately](https://github.com/Trinotate/Trinotate/wiki/Running_Loading_Separately).  You can use Trinotate in the singularity image to load the results.
