@@ -134,6 +134,10 @@ where, under --run, the list of analyses to perform are indicated within a quote
 
 > parameter -E or --evalue can be used to set the E-value threshold for blast searches (default: 1e-5)
 
+When the Trinotate --run is used to perform analyses, the results are automatically loaded into the Trinotate sqlite database.
+
+>If you need to run TmHMM or signalP separately (due to licensing issues), you can load the results in separately via the Trinotate interface.
+
 ## 5. Generating the Trinotate Report
 
 The Trinotate annotation report is generated using the --report parameter like so:
