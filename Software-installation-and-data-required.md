@@ -178,6 +178,7 @@ The report is a tab-delimited output with the following columns:
 
 The formatting of the data fields is somewhat intuitive and relatively easy to parse. Missing data or NULL results are indicated by '.' placeholders.
 
+>If EggnogMapper is included, the EggnogMapper results are further integrated into this tabulated output with an expanded set of columns and easily identified as derived accordingly.
 
 
 
