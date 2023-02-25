@@ -4,5 +4,5 @@
    * [Trinotate via Singularity](TrinotateViaSingularity)
 * [TrinotateWeb for navigating annotation and expression data](TrinotateWeb)
 * [Example data for testing/evaluation](ExampleTrinotateData)
-* [Literature References for Software in Trinotate](https://github.com/Trinotate/Trinotate/wiki/Contact-info-and-References)
+* [Literature References for Software in Trinotate](https://github.com/Trinotate/Trinotate/wiki/Lit-References)
 * [Frequent asked questions (FAQ) and known bugs](https://github.com/Trinotate/Trinotate/wiki/Frequent-asked-questions-(FAQ)-and-known-bugs)
