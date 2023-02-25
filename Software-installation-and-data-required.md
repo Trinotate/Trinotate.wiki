@@ -136,4 +136,48 @@ where, under --run, the list of analyses to perform are indicated within a quote
 
 ## 5. Generating the Trinotate Report
 
- 
+The Trinotate annotation report is generated using the --report parameter like so:
+
+```
+      Trinotate --db <sqlite.db> --report [ -E (default: 1e-5) ] 
+                                                 [--pfam_cutoff DNC|DGC|DTC|SNC|SGC|STC (default: DNC=domain noise cutoff)] 
+                                                 [--incl_pep] 
+                                                 [--incl_trans]
+
+```
+
+an an example command might look like so:
+
+```
+
+     Trinotate --db myTrinotate.sqlite --report > myTrinotate.tsv
+
+```
+
+The report is a tab-delimited output with the following columns:
+
+```
+0       #gene_id
+1       transcript_id
+2       sprot_Top_BLASTX_hit
+3       infernal
+4       prot_id
+5       prot_coords
+6       sprot_Top_BLASTP_hit
+7       Pfam
+8       SignalP
+9       TmHMM
+10      eggnog
+11      Kegg
+12      gene_ontology_BLASTX
+13      gene_ontology_BLASTP
+14      gene_ontology_Pfam
+15      transcript # optional, use --incl_trans
+16      peptide # optional, use --incl_pep
+```
+
+The formatting of the data fields is somewhat intuitive and relatively easy to parse. Missing data or NULL results are indicated by '.' placeholders.
+
+
+
+
