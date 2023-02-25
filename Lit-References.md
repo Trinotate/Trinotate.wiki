@@ -1,4 +1,19 @@
-# Literature references for software used for functional annotation
+# Citing Trinotate
+
+A proper 'Trinotate and TrinotateWeb' paper might eventually be written...  In the meantime, the best reference for Trinotate is this, where we describe the basics and application of the Trinotate annotation to the Axolotl transcriptome:
+
+
+Bryant DM, Johnson K, DiTommaso T, Tickle T, Couger MB, Payzin-Dogru D, Lee
+TJ, Leigh ND, Kuo TH, Davis FG, Bateman J, Bryant S, Guzikowski AR, Tsai SL,
+Coyne S, Ye WW, Freeman RM Jr, Peshkin L, Tabin CJ, Regev A, Haas BJ, Whited JL. 
+A Tissue-Mapped Axolotl De Novo Transcriptome Enables Identification of Limb
+Regeneration Factors. Cell Rep. 2017 Jan 17;18(3):762-776. doi:
+10.1016/j.celrep.2016.12.063. [PubMed PMID: 28099853; PubMed Central PMCID:
+PMC5419050.](https://www.cell.com/cell-reports/fulltext/S2211-1247(16)31770-3)
+
+
+
+## Literature references for software used for functional annotation
 
 -   [Trinity]	Full-length transcriptome assembly from RNA-Seq data without a reference genome. Grabherr MG, Haas BJ, Yassour M, Levin JZ, Thompson DA, Amit I, Adiconis X, Fan L, Raychowdhury R, Zeng Q, Chen Z, Mauceli E, Hacohen N, Gnirke A, Rhind N, di Palma F, Birren BW, Nusbaum C, Lindblad-Toh K, Friedman N, Regev A. Nature Biotechnology 29, 644�652 (2011)
     
