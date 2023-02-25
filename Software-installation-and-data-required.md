@@ -66,112 +66,71 @@ removing the comment '#' and setting the path to the directory where you install
 ## 2. Sequence Databases Required
 Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are generated as described below to be specifically used with Trinotate. You can obtain the protein database files by running this Trinotate build process.  This step will download several data resources including the latest version of swissprot, pfam, and other companion resources, create and populate a Trinotate boilerplate sqlite database (**Trinotate.sqlite**), and yield ***uniprot_sprot.pep*** file to be used with BLAST, and the **_Pfam-A.hmm.gz_** file to be used for Pfam searches. Run the build process like so:
 
-    $TRINOTATE_HOME/admin/Build_Trinotate_Boilerplate_SQLite_db.pl  Trinotate
+    $TRINOTATE_HOME/Trinotate --create --db myTrinotate.sqlite --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR --use_diamond
 
-and once it completes, it will provide to you:
+>where /path/to/TRINOTATE_DATA_DIR is the directory where you want all the Trinotate data resources to be installed.
 
-    Trinotate.sqlite
+>include --use_diamond if you plan to use diamond blast with Trinotate, otherwise NCBI blast+ will be used for database preparation.
+
+and once it completes, it will create the 'myTrinotate.sqlite' database in your current working directory, and you'll find resources added to the TRINOTATE_DATA_DIR including:
+
     uniprot_sprot.pep
     Pfam-A.hmm.gz
 
-Prepare the protein database for blast searches by:
-
-    makeblastdb -in uniprot_sprot.pep -dbtype prot
-
-Uncompress and prepare the Pfam database for use with 'hmmscan' like so:
-
-    gunzip Pfam-A.hmm.gz
-    hmmpress Pfam-A.hmm
+>If EggnogMapper is installed, the additional required data resources will be incorporated as well.
 
 
-## 3. Running Sequence Analyses
-* ### Files needed for execution
+## 3. Initialize your Trinotate sqlite database with your sequence data
 
-  - **Trinity.fasta** - Final product containing all the transcripts assembled by Trinity
+The following inputs are required for Trinotate:
 
-  -  **Trinity.fasta.transdecoder.pep** - Most likely Longest-ORF peptide candidates generated from the Trinity Assembly. Instructions for generation of this file can be found here: [http://transdecoder.github.io/](http://transdecoder.github.io/)
+- transcripts.fasta : your target transcriptome in fasta format
+- coding_seqs.pep : coding regions translated in fasta format (specific header formatting required - see below)
+- gene_to_trans_map.tsv : pairwise mappings between gene and transcript isoform identifiers
 
-* ### Capturing BLAST Homologies
-![](https://trinotate/images/BLAST.png)
+If a Trinity reconstructed transcriptome is the target, then the transcripts.fasta and gene_to_trans_map.tsv are the final products of running Trinity.  The coding_seqs.pep is derived from running TransDecoder to predict coding regions within the transcripts.
 
-BLAST information 
-Instructions for installation of command line stand alone blast can be found here:
-http://www.ncbi.nlm.nih.gov/books/NBK52640/ 
-NOTE: This step will undoubtedly take the longest, for very large files execution on a multi-cpu server HPC environment is highly recommended, and your thread count should be equal to the number of CPU's present on the node the job is run on.
-
-### Blast Commands
-| Command | Description |
-| --- | --- |
-| `blastx -query Trinity.fasta -db uniprot_sprot.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 -evalue 1e-3 > blastx.outfmt6` | Search Trinity transcripts |
-| `blastp -query transdecoder.pep -db uniprot_sprot.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 -evalue 1e-3 > blastp.outfmt6` | Search Transdecoder-predicted proteins |
-
-
->Note use of '--max_target_seqs 1', and while this might not report the best match with dna-level searches [see Shah 2018](https://academic.oup.com/bioinformatics/advance-article-abstract/doi/10.1093/bioinformatics/bty833/5106166), I find it does seem to work as intuited with protein database searches.
-
-In addition to searching uniprot_sprot.pep, you can search any other protein database and load the results in as a custom protein database. Searching Swissprot, however, is critical to Trinotate, because that's where it retrieves the various Kegg, GO, and Eggnog, etc., annotations from.
-
->Note
-> - If you have access to a compute farm running LSF, SGE, PBS, or SLURM, consider using [HPC GridRunner](http://HpcGridRunner.github.io) to maximally parallelize your blast searches. 
->- **num_threads** should be equal to the amount of cores available
-> - To see the number of cores of you machine, open up a **Terminal window** and hit `nproc` command (e.g bellow)
-![](https://trinotate/images/nproc-terminal-window.png)
-
-* ### Running HMMER to identify protein domains
-![](http://trinotate/images/HMMER.PNG)
-
-### hmmscan (HMMER) command:
-| Command | Description |
-| --- | --- |
-| `hmmscan --cpu 12 --domtblout TrinotatePFAM.out Pfam-A.hmm transdecoder.pep > pfam.log` | Run hmmscan |
->Note
->- In `--cpu`, `12`should be replaced by amount of cores available
-> - To see the number of cores of you machine, open up a **Terminal window** and hit `nproc` command
-
-* ### Running signalP to predict signal peptides
-![](http://trinotate/images/signalP.PNG)
-
-### signalP command:
-| Command | Description |
-| --- | --- |
-| `signalp -f short -n signalp.out transdecoder.pep` | Run signalP |
-
-* ### Running tmHMM to predict transmembrane regions
-![](http://trinotate/images/tmhmm.PNG)
-### tmhmm command:
-| Command | Description |
-| --- | --- |
-| `tmhmm --short transdecoder.pep > tmhmm.out` | Run tmhmm |
-
-* ### Running RNAMMER to identify rRNA transcripts
-![RNAMMER image](http://trinotate/images/rnammer.png)
-
-RNAMMER was originally developed to identify rRNA genes in genomic sequences. To have it identify rRNA sequences among our large sets of transcriptome sequences, we first concatenate all the transcripts together into a single super-scaffold, run RNAMMER to identify rRNA homologies, and then transform the rRNA feature coordinates in the super-scaffold back to the transcriptome reference coordinates. The following script will perform all of these operations:
+*ALTERNATIVELY*, if you have a reference genome and an annotation in GTF or GFF3 format (eg. derived from EVidenceModeler, PASA, or other genome annotation system), you can run the included 'Trinotate_GTF_or_GFF3_annot_prep.pl' like so to generate the above three inputs:
 
 ```
-$TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl
-```
+$TRINOTATE_HOME/util/Trinotate_GTF_or_GFF3_annot_prep.pl
 
-```
-################################################################################
+###########################################################################
 #
-#  --transcriptome <string>      Transcriptome assembly fasta file
+# Required:
 #
-#  --path_to_rnammer <string>    Path to the rnammer software
-#                                (ie.  /usr/bin/software/rnammer_v1.2/rnammer)
+#  --annot <string>        GTF or GFF3-formatted annotation file (must end in gtf or gff3)
+#                             and should include CDS annotations in addition to transcripts and genes.
+#  
+#  --genome_fa <string>    genome fasta file
 #
-#  Optional:
+#  --out_prefix <string>   output prefix
 #
-#  --org_type <string>           arc|bac|euk   (default: euk)
-#
-################################################################################
+###########################################################################
 ```
 
-And so, you might execute it like so:
+Given the above three input files, initialize your Trinotate sqlite database like so:
 
 ```
-$TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl --transcriptome Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
+ Trinotate --db <sqlite.db> --init --gene_trans_map <file> --transcript_fasta <file> --transdecoder_pep <file>
+
 ```
 
-Once complete, it will have generated a file:  **Trinity.fasta.rnammer.gff**, which can be loaded into Trinotate as described in sections below.
 
-## 4. Now you can proceed to next phase [Loading Results into a Trinotate SQLite Database](https://github.com/Trinotate/Trinotate/wiki/Loading-generated-results-into-a-Trinotate-SQLite-Database-and-Looking-the-Output-Annotation-Report)
+## 4. Running Sequence Analyses
+
+To run the sequence analyses and database searches, simply run Trinotate like so:
+
+```
+    Trinotate --db <sqlite.db> --CPU <int> --transcript_fasta <file> --transdecoder_pep <file> \
+               --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR
+               --run "swissprot_blastp swissprot_blastx pfam signalp6 tmhmmv2 infernal EggnogMapper" \
+               --use_diamond 
+```
+
+where, under --run, the list of analyses to perform are indicated within a quoted list. Of course, the required tools for performing each analysis should be installed as per above.
+
+>setting '--run ALL' is shorthand and equivalent to the above --run list.
+
+
+ 
