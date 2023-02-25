@@ -63,9 +63,9 @@ you can use that file instead.  Just realize that the TrinotateWeb text-querying
 
 A full set of sample data for loading a Trinotate.sqlite database and populating it with expression and annotation data according to the above steps is provided at
 
-     $TRINOTATE_HOME/sample_data/
+     $TRINOTATE_HOME/testing/
 
-Simply './runMe.sh' in that directory to generate the fully populated 'Trinotate.sqlite' database that's ready for exploration using TrinotateWeb.
+Simply './runMe.sh' in that directory followed by './runMe.add_expression_prep_TrinotateWeb.sh' to generate the fully populated 'Trinotate.sqlite' database that's ready for exploration using TrinotateWeb.
 
 ## Running TrinotateWeb
 
