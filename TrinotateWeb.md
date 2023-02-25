@@ -56,7 +56,7 @@ Any free-text annotation can be applied to your input transcripts, and these dat
 you can use that file instead.  Just realize that the TrinotateWeb text-querying is currently soley based on this 'annotation text'.  Load the annotations into the Trinotate.sqlite database like so:
 
      # Load annotations
-     $TRINOTATE_HOME/util/annotation_importer/import_transcript_names.pl Trinotate.sqlite Trinotate_report.xls
+     $TRINOTATE_HOME/util/annotation_importer/import_transcript_names.pl Trinotate.sqlite Trinotate_report.tsv
 
 
 ## Sample data 
