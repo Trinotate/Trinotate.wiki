@@ -66,7 +66,10 @@ removing the comment '#' and setting the path to the directory where you install
 ## 2. Sequence Databases Required
 Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are generated as described below to be specifically used with Trinotate. You can obtain the protein database files by running this Trinotate build process.  This step will download several data resources including the latest version of swissprot, pfam, and other companion resources, create and populate a Trinotate boilerplate sqlite database (**Trinotate.sqlite**), and yield ***uniprot_sprot.pep*** file to be used with BLAST, and the **_Pfam-A.hmm.gz_** file to be used for Pfam searches. Run the build process like so:
 
-    $TRINOTATE_HOME/Trinotate --create --db myTrinotate.sqlite --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR --use_diamond
+    $TRINOTATE_HOME/Trinotate --create \
+                              --db myTrinotate.sqlite \
+                              --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR \
+                              --use_diamond
 
 >where /path/to/TRINOTATE_DATA_DIR is the directory where you want all the Trinotate data resources to be installed.
 
@@ -112,7 +115,10 @@ $TRINOTATE_HOME/util/Trinotate_GTF_or_GFF3_annot_prep.pl
 Given the above three input files, initialize your Trinotate sqlite database like so:
 
 ```
- Trinotate --db <sqlite.db> --init --gene_trans_map <file> --transcript_fasta <file> --transdecoder_pep <file>
+ Trinotate --db <sqlite.db> --init \
+           --gene_trans_map <file> \
+           --transcript_fasta <file> \
+           --transdecoder_pep <file>
 
 ```
 
@@ -122,7 +128,9 @@ Given the above three input files, initialize your Trinotate sqlite database lik
 To run the sequence analyses and database searches, simply run Trinotate like so:
 
 ```
-    Trinotate --db <sqlite.db> --CPU <int> --transcript_fasta <file> --transdecoder_pep <file> \
+    Trinotate --db <sqlite.db> --CPU <int> \
+               --transcript_fasta <file> \
+               --transdecoder_pep <file> \
                --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR
                --run "swissprot_blastp swissprot_blastx pfam signalp6 tmhmmv2 infernal EggnogMapper" \
                --use_diamond 
@@ -144,9 +152,9 @@ The Trinotate annotation report is generated using the --report parameter like s
 
 ```
       Trinotate --db <sqlite.db> --report [ -E (default: 1e-5) ] 
-                                                 [--pfam_cutoff DNC|DGC|DTC|SNC|SGC|STC (default: DNC=domain noise cutoff)] 
-                                                 [--incl_pep] 
-                                                 [--incl_trans]
+                    [--pfam_cutoff DNC|DGC|DTC|SNC|SGC|STC (default: DNC=domain noise cutoff)] 
+                    [--incl_pep] 
+                    [--incl_trans]
 
 ```
 
