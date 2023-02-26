@@ -64,7 +64,7 @@ removing the comment '#' and setting the path to the directory where you install
 ![](https://trinotate/images/terminal-RNAMMER-test.png)
 
 ## 2. Sequence Databases Required
-Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are generated as described below to be specifically used with Trinotate. You can obtain the protein database files by running this Trinotate build process.  This step will download several data resources including the latest version of swissprot, pfam, and other companion resources, create and populate a Trinotate boilerplate sqlite database (**Trinotate.sqlite**), and yield ***uniprot_sprot.pep*** file to be used with BLAST, and the **_Pfam-A.hmm.gz_** file to be used for Pfam searches. Run the build process like so:
+Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are generated as described below to be specifically used with Trinotate. You can obtain the protein database files by running this Trinotate build process.  This step will download several data resources including the most current versions of swissprot, pfam, and other companion resources, create and populate a Trinotate boilerplate sqlite database (**Trinotate.sqlite**), and yield ***uniprot_sprot.pep*** file to be used with BLAST, and the **_Pfam-A.hmm.gz_** file to be used for Pfam searches. Run the build process like so:
 
     $TRINOTATE_HOME/Trinotate --create \
                               --db myTrinotate.sqlite \
@@ -73,6 +73,8 @@ Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are
 
 >where /path/to/TRINOTATE_DATA_DIR is the directory where you want all the Trinotate data resources to be installed.
 
+>the --db myTrinotate.sqlite (or whatever you name it based on your target transcriptome) is what should be used for subsequent Trinotate commands below.
+
 >include --use_diamond if you plan to use diamond blast with Trinotate, otherwise NCBI blast+ will be used for database preparation.
 
 and once it completes, it will create the 'myTrinotate.sqlite' database in your current working directory, and you'll find resources added to the TRINOTATE_DATA_DIR including:
@@ -80,7 +82,15 @@ and once it completes, it will create the 'myTrinotate.sqlite' database in your 
     uniprot_sprot.pep
     Pfam-A.hmm.gz
 
->If EggnogMapper is installed, the additional required data resources will be incorporated as well.
+>If EggnogMapper is installed, those additional data resources will be incorporated as well.
+
+Once the creation step completes, all required database resources will be installed in the TRINOTATE_DATA_DIR.
+
+The Trinotate sqlite database for your current Trinotate analysis will be created according to what you specified for the --db parameter.
+
+>if you set the TRINOTATE_DATA_DIR environmental variable (eg. export TRINOTATE_DATA_DIR=/path/to/your/TRINOTATE_DATA_DIR), then you shouldn't need to specify --trinotate_data_dir in subsequent Trinotate commands requiring it, for convenience).
+
+>You will also find a boilerplate.sqlite database within the TRINOTATE_DATA_DIR.  The TRINOTATE_DATA_DIR and boilerplate.sqlite can be reused for future Trinotate runs, in which case you can just copy and rename the boilerplate.sqlite database in a new working directory instead of having to rerun --create for future Trinotate runs that would leverage the same set of database resources.
 
 
 ## 3. Initialize your Trinotate sqlite database with your sequence data
