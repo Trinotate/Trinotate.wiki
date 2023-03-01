@@ -71,7 +71,7 @@ Trinotate **relies heavily on SwissProt and Pfam**, and custom protein files are
                               --trinotate_data_dir /path/to/TRINOTATE_DATA_DIR \
                               --use_diamond
 
->where /path/to/TRINOTATE_DATA_DIR is the directory where you want all the Trinotate data resources to be installed (and should not be your current working directory, but can be a destionation directory found within your current working directory (ie. $PWD != /path/to/TRINOTATE_DATA_DIR) 
+>where /path/to/TRINOTATE_DATA_DIR is the directory where you want all the Trinotate data resources to be installed -- and should not be your current working directory, but can be a destionation directory found within your current working directory (ie. $PWD != /path/to/TRINOTATE_DATA_DIR) 
 
 >the --db myTrinotate.sqlite (or whatever you name it based on your target transcriptome) is what should be used for subsequent Trinotate commands below.
 
