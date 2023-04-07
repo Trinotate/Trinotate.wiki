@@ -7,7 +7,8 @@ Singularity is easier and safer to use than Docker, and is our preferred method 
 ```
     %  singularity shell -e trinotate.simg
 
-    # and for convenience, set the TRINOTATE_HOME environmental variable to where Trinotate is installed in the image:
+    # and for convenience, set the TRINOTATE_HOME environmental variable to 
+    #  where Trinotate is installed in the image:
 
     %  export TRINOTATE_HOME=/usr/local/src/Trinotate
 
