@@ -98,7 +98,7 @@ The Trinotate sqlite database for your current Trinotate analysis will be create
 The following inputs are required for Trinotate:
 
 - transcripts.fasta : your target transcriptome in fasta format
-- coding_seqs.pep : coding regions translated in fasta format (specific header formatting required - see below)
+- coding_seqs.pep : coding regions translated in fasta format (specific header formatting required - see below. Most use [TransDecoder](https://github.com/TransDecoder/TransDecoder/wiki) to generate this)
 - gene_to_trans_map.tsv : pairwise mappings between gene and transcript isoform identifiers
 
 If a Trinity reconstructed transcriptome is the target, then the transcripts.fasta and gene_to_trans_map.tsv are the final products of running Trinity.  The coding_seqs.pep is derived from running TransDecoder to predict coding regions within the transcripts.
