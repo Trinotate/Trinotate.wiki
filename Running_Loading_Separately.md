@@ -9,18 +9,18 @@ These, in particular, include both TmHMM and SignalP utilities. While these can 
 TmHMM v2 can be run like so:
 
 ```
-   tmhmm --short $transdecoder_pep > tmhmm.v2.out
+   tmhmm --short transdecoder.pep  > tmhmm.v2.out
 
 ```
 
 and loaded into Trinotate like so:
 
 ```
-    Trinotate --db $sqlite_db --LOAD_tmhmmv2 tmhmm.v2.out
+    Trinotate --db sqlite.db --LOAD_tmhmmv2 tmhmm.v2.out
 
 ```
 
->If DeepTmHMM is used, then load using 'Trinotate --db <sqlite.db> --LOAD_deeptmhmm <file.gff3>'
+>If DeepTmHMM is used, then load using 'Trinotate --db sqlite.db --LOAD_deeptmhmm tmhmmfile.gff3'
 
 
 ## SignalP v6
