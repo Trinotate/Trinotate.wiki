@@ -40,6 +40,7 @@ PMC5419050.](https://www.cell.com/cell-reports/fulltext/S2211-1247(16)31770-3)
 
 ### Notable uses of Trinotate and Benchmarking
 
-[EnTAP: Bringing faster and smarter functional annotation to non-model eukaryotic transcriptomes
-Alexander J. Hart, Samuel Ginzburg, Muyang (Sam) Xu, Cera R. Fisher, Nasim Rahmatpour, Jeffry B. Mitton, Robin Paul, Jill L. Wegrzyn](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)
+EnTAP: Bringing faster and smarter functional annotation to non-model eukaryotic transcriptomes
+Alexander J. Hart, Samuel Ginzburg, Muyang (Sam) Xu, Cera R. Fisher, Nasim Rahmatpour, Jeffry B. Mitton, Robin Paul, Jill L. Wegrzyn [Mol Ecol Resour
+. 2020 Mar;20(2):591-604. doi: 10.1111/1755-0998.13106. Epub 2019 Dec 31.](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)
 
