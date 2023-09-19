@@ -38,3 +38,7 @@ Regeneration Factors. Cell Rep. 2017 Jan 17;18(3):762-776. doi:
 PMC5419050.](https://www.cell.com/cell-reports/fulltext/S2211-1247(16)31770-3)
 
 
+### Notable uses of Trinotate and Benchmarking
+
+[EnTAP: Bringing faster and smarter functional annotation to non-model eukaryotic transcriptomes
+Alexander J. Hart, Samuel Ginzburg, Muyang (Sam) Xu, Cera R. Fisher, Nasim Rahmatpour, Jeffry B. Mitton, Robin Paul, Jill L. Wegrzyn](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)
