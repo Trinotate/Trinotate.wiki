@@ -1,6 +1,6 @@
 # Citing Trinotate
 
-A proper 'Trinotate and TrinotateWeb' paper might eventually be written...  In the meantime, the best reference for Trinotate is this, where we describe the basics and application of the Trinotate annotation to the Axolotl transcriptome:
+The best reference for Trinotate is this, where we describe the basics and application of the Trinotate annotation to the Axolotl transcriptome:
 
 
 Bryant DM, Johnson K, DiTommaso T, Tickle T, Couger MB, Payzin-Dogru D, Lee
