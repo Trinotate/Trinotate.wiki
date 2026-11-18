@@ -1,7 +1,3 @@
-
->Please note, Trinotate is no longer under active development or support as of March, 2024. Please continue to use it as long as it fits your needs, and feel free to fork the codebase and extend to your liking.
-
-
 # Trinotate: Transcriptome Functional Annotation and Analysis
 <img src="https://raw.githubusercontent.com/wiki/Trinotate/Trinotate/images/TrinotateLogo.png" />
 
